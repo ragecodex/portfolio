@@ -66,6 +66,69 @@ jobs:
           overwrite: true
           retention-days: ${{ github.event_name == 'push' && 30 || 1 }}
 
+  preview:
+    name: Deploy preview to Cloudflare Pages
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    needs: quality-checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Resolve preview branch
+        id: branch
+        shell: bash
+        env:
+          FEATURE_BRANCH: ${{ github.head_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [[ "$FEATURE_BRANCH" =~ ^[A-Za-z0-9._/-]+$ && "${FEATURE_BRANCH,,}" != main ]]; then
+            printf 'name=%s\n' "$FEATURE_BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            printf 'name=pr-%s\n' "$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify Cloudflare production branch
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
+        run: |
+          if ! curl --fail --silent --show-error --retry 3 \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$CLOUDFLARE_PROJECT_NAME" \
+            | jq -e '.success and .result.production_branch == "main"' > /dev/null; then
+            echo "::error::Unable to verify that the Cloudflare Pages production branch is main."
+            exit 1
+          fi
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.quality-checks.outputs.artifact-id }}
+          path: out
+
+      - name: Deploy preview
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ github.token }}
+          command: pages deploy out --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=${{ steps.branch.outputs.name }} --commit-hash=${{ github.sha }}
+
+      - name: Confirm preview deployment
+        env:
+          PAGES_ENVIRONMENT: ${{ steps.deploy.outputs.pages-environment }}
+        run: |
+          test "$PAGES_ENVIRONMENT" = preview
+          echo "Cloudflare Pages preview deployment confirmed."
+
   release:
     name: Release to production
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
