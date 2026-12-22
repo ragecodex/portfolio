@@ -92,7 +92,17 @@ npm run test:coverage
 
 ## Deployment
 
-This project is configured for deployment on Cloudflare Pages. Push to the main branch to trigger automatic deployment.
+GitHub Actions runs quality checks and builds the static export for every pull request and push to `main`. Production deployment to Cloudflare Pages is controlled by the version in `package.json`.
+
+To release a new version:
+
+1. Increment the package version using `npm version patch --no-git-tag-version` (or `minor` / `major` as appropriate). Commit `package.json` and `package-lock.json` together.
+2. Merge the version change into `main`. After quality checks succeed, GitHub Actions creates the annotated `v<version>` tag on the validated commit and deploys its build artifact to Cloudflare Pages.
+3. Check the release workflow and production deployment status. Subsequent pushes with the same version run CI and skip deployment.
+
+If deployment fails after the tag is created, re-run the failed job in the original GitHub Actions run. The workflow retains the validated build artifact for 30 days and retries the same tagged commit while that version remains current. If a newer version has been released, use a new version for further changes. Never move an existing release tag.
+
+The Cloudflare Pages production branch must be `main`. For a Git-integrated Pages project, turn off **Enable automatic production branch deployments** under **Settings → Build → Branch control** so GitHub Actions controls releases. The workflow verifies these settings before releasing. Direct Upload projects do not have automatic Git deployments.
 
 ## License
 
