@@ -94,6 +94,8 @@ npm run test:coverage
 
 GitHub Actions runs quality checks and builds the static export for every pull request and push to `main`. Production deployment to Cloudflare Pages is controlled by the version in `package.json`.
 
+Opening or updating a pull request from a feature branch in this repository creates a Cloudflare Pages preview after CI passes. The preview uses the feature branch's alias and is available from the deployment link in the pull request. Preview deployments require no version bump or release tag and leave the production site unchanged. Forks and Dependabot pull requests run CI without accessing deployment credentials.
+
 To release a new version:
 
 1. Increment the package version using `npm version patch --no-git-tag-version` (or `minor` / `major` as appropriate). Commit `package.json` and `package-lock.json` together.
