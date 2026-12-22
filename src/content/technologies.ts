@@ -5,167 +5,169 @@ export const technologies: Technology[] = [
   {
     id: "typescript",
     name: "TypeScript",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+    icon: "/icons/technologies/typescript.svg",
   },
   {
     id: "javascript",
     name: "JavaScript",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    icon: "/icons/technologies/javascript.svg",
   },
   {
     id: "csharp",
     name: "C#",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
+    icon: "/icons/technologies/csharp.svg",
   },
   {
     id: "python",
     name: "Python",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    icon: "/icons/technologies/python.svg",
   },
 
   // Backend Frameworks
   {
     id: "dotnet",
     name: ".NET Core",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg",
+    icon: "/icons/technologies/dotnet.svg",
   },
   {
     id: "nodejs",
     name: "Node.js",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    icon: "/icons/technologies/nodejs.svg",
   },
   {
     id: "express",
     name: "Express",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+    icon: "/icons/technologies/express.svg",
+    lightOnDark: true,
   },
   {
     id: "fastapi",
     name: "FastAPI",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+    icon: "/icons/technologies/fastapi.svg",
   },
   {
     id: "entityframework",
     name: "Entity Framework",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg",
+    icon: "/icons/technologies/entityframework.svg",
   },
 
   // Frontend Frameworks
   {
     id: "react",
     name: "React",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    icon: "/icons/technologies/react.svg",
   },
 
   // Databases
   {
     id: "postgresql",
     name: "PostgreSQL",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    icon: "/icons/technologies/postgresql.svg",
   },
   {
     id: "mysql",
     name: "MySQL",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+    icon: "/icons/technologies/mysql.svg",
   },
   {
     id: "mssql",
     name: "MSSQL Server",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg",
+    icon: "/icons/technologies/mssql.svg",
   },
   {
     id: "mongodb",
     name: "MongoDB",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    icon: "/icons/technologies/mongodb.svg",
   },
   {
     id: "redis",
     name: "Redis",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
+    icon: "/icons/technologies/redis.svg",
   },
   {
     id: "elasticsearch",
     name: "Elasticsearch",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elasticsearch/elasticsearch-original.svg",
+    icon: "/icons/technologies/elasticsearch.svg",
   },
 
   // Cloud & Infrastructure
   {
     id: "aws",
     name: "AWS",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    icon: "/icons/technologies/aws.svg",
   },
   {
     id: "azure",
     name: "Azure",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
+    icon: "/icons/technologies/azure.svg",
   },
   {
     id: "gcp",
     name: "Google Cloud",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg",
+    icon: "/icons/technologies/gcp.svg",
   },
   {
     id: "docker",
     name: "Docker",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    icon: "/icons/technologies/docker.svg",
   },
   {
     id: "kubernetes",
     name: "Kubernetes",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
+    icon: "/icons/technologies/kubernetes.svg",
   },
 
   // Tools & Services
   {
     id: "git",
     name: "Git",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    icon: "/icons/technologies/git.svg",
   },
   {
     id: "kibana",
     name: "Kibana",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kibana/kibana-original.svg",
+    icon: "/icons/technologies/kibana.svg",
   },
   {
     id: "stripe",
     name: "Stripe",
-    icon: "https://cdn.simpleicons.org/stripe/008CDD",
+    icon: "/icons/technologies/stripe.svg",
   },
   {
     id: "auth0",
     name: "Auth0",
-    icon: "https://cdn.simpleicons.org/auth0/EB5424",
+    icon: "/icons/technologies/auth0.svg",
   },
   {
     id: "grpc",
     name: "gRPC",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grpc/grpc-original.svg",
+    icon: "/icons/technologies/grpc.svg",
   },
   {
     id: "kafka",
     name: "Kafka",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg",
+    icon: "/icons/technologies/kafka.svg",
     lightOnDark: true,
   },
   {
     id: "rabbitmq",
     name: "RabbitMQ",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",
+    icon: "/icons/technologies/rabbitmq.svg",
   },
   {
     id: "claude-code",
     name: "Claude Code",
-    icon: "https://cdn.simpleicons.org/anthropic/FFFFFF",
+    icon: "/icons/technologies/claude-code.svg",
   },
   {
     id: "codex",
     name: "Codex",
-    icon: "https://api.iconify.design/logos:openai-icon.svg",
+    icon: "/icons/technologies/codex.svg",
   },
   {
     id: "chatgpt",
     name: "ChatGPT",
-    icon: "https://api.iconify.design/logos:openai-icon.svg",
+    icon: "/icons/technologies/chatgpt.svg",
+    lightOnDark: true,
   },
 ];

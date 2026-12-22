@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import {
   getPersonSchema,
@@ -8,9 +8,10 @@ import {
   getEducationalOccupationalCredentialSchema,
 } from "./seo";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -94,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={geist.className}>
       <head>
         <script
           type="application/ld+json"
