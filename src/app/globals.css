@@ -17,7 +17,7 @@
   /* Parallax effect only on larger screens where it performs well */
   @media (min-width: 768px) {
     body {
-      background-image: url('/bg-desk.jpg');
+      background-image: url('/bg-desk.webp');
       background-attachment: fixed;
     }
   }
