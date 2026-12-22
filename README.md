@@ -15,7 +15,7 @@ A modern, minimalist portfolio website built with Next.js 16, TypeScript, and Ta
 ## Tech Stack
 
 - **Framework:** Next.js 16
-- **Language:** TypeScript 5
+- **Language:** TypeScript
 - **Styling:** Tailwind CSS 4
 - **Deployment:** Cloudflare Pages
 
@@ -24,7 +24,7 @@ A modern, minimalist portfolio website built with Next.js 16, TypeScript, and Ta
 ### Prerequisites
 
 - Node.js 24+ 
-- npm or yarn
+- npm
 
 ### Installation
 
@@ -44,8 +44,8 @@ npm run test:coverage
 # Build for production
 npm run build
 
-# Start production server
-npm start
+# Preview the static production export
+npx serve out
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
@@ -62,7 +62,7 @@ src/
 └── types/           # TypeScript type definitions
 
 public/              # Static assets
-docs/                # Project documentation
+AGENTS.md            # Project principles and development guidelines
 ```
 
 ## Content Management
