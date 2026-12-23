@@ -1,3 +1,4 @@
+import CVControl from "@/components/layout/CVControl";
 import { profile } from "@/content/profile";
 import Image from "next/image";
 import ContactControl from "@/components/layout/ContactControl";
@@ -48,13 +49,7 @@ export default function About() {
           >
             GitHub
           </a>
-          <a
-            href="/ragib-smajic-cv.pdf"
-            download
-            className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors"
-          >
-            Download CV (PDF)
-          </a>
+          <CVControl />
           <ContactControl className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors cursor-pointer" />
         </div>
       </div>
