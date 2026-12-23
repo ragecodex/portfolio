@@ -3,7 +3,7 @@ export type Language = {
   name: string;
   proficiency: LanguageProficiency;
   flag?: string;
-}
+};
 
 export enum LanguageProficiency {
   Native = "native",

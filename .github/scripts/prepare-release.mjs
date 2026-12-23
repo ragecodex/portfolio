@@ -3,13 +3,17 @@ import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 function hasSuccessfulDeployment(repository, runId) {
-  const steps = execFileSync("gh", [
-    "api",
-    "--paginate",
-    `repos/${repository}/actions/runs/${runId}/jobs?filter=all&per_page=100`,
-    "--jq",
-    '.jobs[] | select(.name == "Release to production") | .steps[]? | select(.name == "Deploy to Cloudflare Pages" and .conclusion == "success") | .name',
-  ], { encoding: "utf8" });
+  const steps = execFileSync(
+    "gh",
+    [
+      "api",
+      "--paginate",
+      `repos/${repository}/actions/runs/${runId}/jobs?filter=all&per_page=100`,
+      "--jq",
+      '.jobs[] | select(.name == "Release to production") | .steps[]? | select(.name == "Deploy to Cloudflare Pages" and .conclusion == "success") | .name',
+    ],
+    { encoding: "utf8" },
+  );
 
   return steps.trim() !== "";
 }
@@ -22,11 +26,12 @@ export function prepareRelease({
   repository,
   wasDeployed = () => hasSuccessfulDeployment(repository, runId),
 }) {
-  const git = (...args) => execFileSync("git", args, {
-    cwd,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  }).trim();
+  const git = (...args) =>
+    execFileSync("git", args, {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
   const skip = (reason) => ({ deploy: false, createTag: false, reason });
 
   if (git("rev-parse", "HEAD") !== sha) {
@@ -34,9 +39,16 @@ export function prepareRelease({
   }
 
   // Refresh main and tags after acquiring the workflow's production release slot.
-  git("fetch", "--prune", "--prune-tags", "origin", "+refs/heads/main:refs/remotes/origin/main");
+  git(
+    "fetch",
+    "--prune",
+    "--prune-tags",
+    "origin",
+    "+refs/heads/main:refs/remotes/origin/main",
+  );
   const main = git("rev-parse", "refs/remotes/origin/main");
-  const versionAt = (commit) => JSON.parse(git("show", `${commit}:package.json`)).version;
+  const versionAt = (commit) =>
+    JSON.parse(git("show", `${commit}:package.json`)).version;
   const version = versionAt(sha);
   const tag = `v${version}`;
   git("check-ref-format", `refs/tags/${tag}`);
@@ -58,8 +70,15 @@ export function prepareRelease({
   }
 
   // Only the run which created this annotated tag may retry its deployment.
-  const message = git("for-each-ref", "--format=%(contents)", `refs/tags/${tag}`);
-  if (runAttempt < 2 || !message.split(/\r?\n/).includes(`GitHub Actions run: ${runId}`)) {
+  const message = git(
+    "for-each-ref",
+    "--format=%(contents)",
+    `refs/tags/${tag}`,
+  );
+  if (
+    runAttempt < 2 ||
+    !message.split(/\r?\n/).includes(`GitHub Actions run: ${runId}`)
+  ) {
     return skip(`${tag} already exists.`);
   }
 
@@ -67,10 +86,16 @@ export function prepareRelease({
     return skip("The tagged commit is no longer on main.");
   }
 
-  const descendantTags = git("tag", "--contains", sha, "--list", "v*").split(/\r?\n/);
-  if (descendantTags.some((otherTag) =>
-    otherTag !== tag && git("rev-parse", `refs/tags/${otherTag}^{commit}`) !== sha
-  )) {
+  const descendantTags = git("tag", "--contains", sha, "--list", "v*").split(
+    /\r?\n/,
+  );
+  if (
+    descendantTags.some(
+      (otherTag) =>
+        otherTag !== tag &&
+        git("rev-parse", `refs/tags/${otherTag}^{commit}`) !== sha,
+    )
+  ) {
     return skip("A later release tag already exists.");
   }
 
@@ -81,7 +106,10 @@ export function prepareRelease({
   return { deploy: true, createTag: false, tag };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   const plan = prepareRelease({
     sha: process.env.GITHUB_SHA,
     runId: process.env.GITHUB_RUN_ID,
@@ -89,11 +117,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     repository: process.env.GITHUB_REPOSITORY,
   });
 
-  console.log(plan.deploy ? `Preparing deployment for ${plan.tag}.` : plan.reason);
-  appendFileSync(process.env.GITHUB_OUTPUT, [
-    `deploy=${plan.deploy}`,
-    `create-tag=${plan.createTag}`,
-    `tag=${plan.tag ?? ""}`,
-    "",
-  ].join("\n"));
+  console.log(
+    plan.deploy ? `Preparing deployment for ${plan.tag}.` : plan.reason,
+  );
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    [
+      `deploy=${plan.deploy}`,
+      `create-tag=${plan.createTag}`,
+      `tag=${plan.tag ?? ""}`,
+      "",
+    ].join("\n"),
+  );
 }

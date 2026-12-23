@@ -14,16 +14,16 @@ The following font and technology icons are stored locally and distributed with 
 - License: [MIT](devicon-MIT.txt).
 - All local technology icons except `stripe.svg`, `auth0.svg` and `chatgpt.svg` come from Devicon. The original SVG variants are used except for the variants and names listed below.
 
-| Local icon | Upstream icon |
-| --- | --- |
-| `dotnet.svg` | `dotnetcore/dotnetcore-original.svg` |
+| Local icon            | Upstream icon                                          |
+| --------------------- | ------------------------------------------------------ |
+| `dotnet.svg`          | `dotnetcore/dotnetcore-original.svg`                   |
 | `entityframework.svg` | `entityframeworkcore/entityframeworkcore-original.svg` |
-| `mssql.svg` | `microsoftsqlserver/microsoftsqlserver-plain.svg` |
-| `aws.svg` | `amazonwebservices/amazonwebservices-original.svg` |
-| `gcp.svg` | `googlecloud/googlecloud-original.svg` |
-| `kubernetes.svg` | `kubernetes/kubernetes-plain.svg` |
-| `kafka.svg` | `apachekafka/apachekafka-original.svg` |
-| `claude-code.svg` | `claudecode/claudecode-original.svg` |
+| `mssql.svg`           | `microsoftsqlserver/microsoftsqlserver-plain.svg`      |
+| `aws.svg`             | `amazonwebservices/amazonwebservices-original.svg`     |
+| `gcp.svg`             | `googlecloud/googlecloud-original.svg`                 |
+| `kubernetes.svg`      | `kubernetes/kubernetes-plain.svg`                      |
+| `kafka.svg`           | `apachekafka/apachekafka-original.svg`                 |
+| `claude-code.svg`     | `claudecode/claudecode-original.svg`                   |
 
 AWS, Elasticsearch, Kibana, MySQL and .NET Core use small color adaptations to make their original shapes legible on the dark background. Express and Kafka are lightened by the site's CSS.
 

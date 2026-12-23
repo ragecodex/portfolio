@@ -1,4 +1,4 @@
-export type Profile ={
+export type Profile = {
   name: string;
   title: string;
   tagline: string;
@@ -7,7 +7,7 @@ export type Profile ={
   social: SocialLinks;
   coreValues: CoreValue[];
   avatar?: string;
-}
+};
 
 export type SocialLinks = {
   linkedin: string;
@@ -17,11 +17,11 @@ export type SocialLinks = {
   stackoverflow?: string;
   dev?: string;
   [key: string]: string | undefined;
-}
+};
 
 export type CoreValue = {
   id: string;
   title: string;
   description: string;
   icon?: string;
-}
+};

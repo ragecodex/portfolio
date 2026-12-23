@@ -6,7 +6,7 @@ export type Experience = {
   location?: string;
   description?: string;
   logo?: string;
-}
+};
 
 export type Role = {
   id: string;
@@ -17,7 +17,7 @@ export type Role = {
   responsibilities: string[];
   technologies?: string[];
   highlights?: string[];
-}
+};
 
 export type DateRange = {
   start: Date;

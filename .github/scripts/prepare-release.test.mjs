@@ -18,11 +18,12 @@ function repository(t) {
   const cwd = join(directory, "work");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", remote]);
   execFileSync("git", ["init", "--initial-branch=main", cwd]);
-  const git = (...args) => execFileSync("git", args, {
-    cwd,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  }).trim();
+  const git = (...args) =>
+    execFileSync("git", args, {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
   git("config", "user.name", "Release Test");
   git("config", "user.email", "release-test@example.invalid");
   git("remote", "add", "origin", remote);
@@ -37,13 +38,28 @@ function repository(t) {
 
   function tag(version, runId = "123") {
     const name = `v${version}`;
-    git("tag", "-a", name, "-m", `Release ${name}`, "-m", `GitHub Actions run: ${runId}`);
+    git(
+      "tag",
+      "-a",
+      name,
+      "-m",
+      `Release ${name}`,
+      "-m",
+      `GitHub Actions run: ${runId}`,
+    );
     git("push", "origin", `refs/tags/${name}`);
   }
 
   function plan(sha, options = {}) {
     git("checkout", "--detach", sha);
-    return prepareRelease({ cwd, sha, runId: "123", runAttempt: 1, wasDeployed: () => false, ...options });
+    return prepareRelease({
+      cwd,
+      sha,
+      runId: "123",
+      runAttempt: 1,
+      wasDeployed: () => false,
+      ...options,
+    });
   }
 
   return { commit, tag, plan };
@@ -54,7 +70,9 @@ test("creates a release plan for a new version on current main", (t) => {
   repo.commit("1.2.1");
   repo.tag("1.2.1", "456");
   assert.deepEqual(repo.plan(repo.commit("1.2.2")), {
-    deploy: true, createTag: true, tag: "v1.2.2",
+    deploy: true,
+    createTag: true,
+    tag: "v1.2.2",
   });
 });
 
@@ -85,7 +103,9 @@ test("retries the same release after a later push with the same version", (t) =>
   repo.tag("1.2.2");
   repo.commit("1.2.2");
   assert.deepEqual(repo.plan(sha, { runAttempt: 2 }), {
-    deploy: true, createTag: false, tag: "v1.2.2",
+    deploy: true,
+    createTag: false,
+    tag: "v1.2.2",
   });
 });
 
@@ -93,7 +113,10 @@ test("does not redeploy a successful release on rerun", (t) => {
   const repo = repository(t);
   const sha = repo.commit("1.2.2");
   repo.tag("1.2.2");
-  assert.equal(repo.plan(sha, { runAttempt: 2, wasDeployed: () => true }).deploy, false);
+  assert.equal(
+    repo.plan(sha, { runAttempt: 2, wasDeployed: () => true }).deploy,
+    false,
+  );
 });
 
 test("skips a queued build if a newer commit will handle the same version", (t) => {

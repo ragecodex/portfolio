@@ -11,4 +11,4 @@ export type Education = {
   relevantCoursework?: string[];
   description?: string;
   logo?: string;
-}
+};

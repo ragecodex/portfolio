@@ -30,7 +30,7 @@ export default function Header() {
             if (entry.isIntersecting) setActiveSection(entry.target.id);
           }
         },
-        { rootMargin: `-${offset}px 0px -${offset - 1}px 0px` }
+        { rootMargin: `-${offset}px 0px -${offset - 1}px 0px` },
       );
 
       navItems.forEach(({ href }) => {
@@ -58,7 +58,8 @@ export default function Header() {
         }
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setIsMobileMenuOpen(false);
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setIsMobileMenuOpen(false);
       }}
     >
       <div className="max-w-7xl mx-auto px-6 py-4">
@@ -80,7 +81,13 @@ export default function Header() {
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+            <path
+              d={
+                isMobileMenuOpen
+                  ? "M6 18L18 6M6 6l12 12"
+                  : "M4 6h16M4 12h16M4 18h16"
+              }
+            />
           </svg>
         </button>
         <ul
@@ -91,7 +98,9 @@ export default function Header() {
             <li key={href}>
               <a
                 href={href}
-                aria-current={activeSection === href.slice(1) ? "location" : undefined}
+                aria-current={
+                  activeSection === href.slice(1) ? "location" : undefined
+                }
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block rounded px-4 md:px-2 lg:px-4 py-3 text-sm tracking-wide text-gray-300 hover:text-white hover:bg-gray-800 aria-current:text-white aria-current:underline underline-offset-4 md:rounded-full md:bg-black/75 md:backdrop-blur-md transition-colors"
               >
