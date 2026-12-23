@@ -20,6 +20,7 @@ const types: Record<string, string> = {
   ".ico": "image/x-icon",
   ".txt": "text/plain",
   ".xml": "application/xml",
+  ".pdf": "application/pdf",
 };
 async function load(directory: string): Promise<void> {
   for (const entry of await readdir(directory, { withFileTypes: true })) {

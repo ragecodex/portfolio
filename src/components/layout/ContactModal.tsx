@@ -57,7 +57,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       <div className="bg-[#1a1a1a] border border-gray-700 rounded-2xl px-4 py-8 sm:px-8 relative">
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 p-2.5 text-gray-400 hover:text-gray-100 transition-colors"
+          className="absolute top-2 right-2 p-2.5 text-gray-400 hover:text-gray-100 transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <svg

@@ -8,6 +8,8 @@ export type Project = {
   technologies: string[];
   timeframe?: string;
   year?: number;
+  architecture?: string[];
+  engineeringDecisions?: string[];
   image?: string;
   url?: string;
   githubUrl?: string;

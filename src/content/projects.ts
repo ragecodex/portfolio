@@ -3,6 +3,17 @@ import { Project } from "@/types/project";
 export const projects: Project[] = [
   {
     id: "project-3",
+    architecture: [
+      "Documents, images & attachments",
+      "Descriptions & embeddings in Parquet",
+      "BM25 + FAISS retrieval",
+      "Reranking & result fusion",
+      "Bedrock agent tools",
+    ],
+    engineeringDecisions: [
+      "Combine lexical and semantic retrieval so both keyword matches and meaning contribute to results.",
+      "Use in-memory FAISS indexes for interactive retrieval; keep the embedding pipeline separate from the agent tool loop.",
+    ],
     name: "Multimodal Enterprise AI Agent",
     description:
       "Built core agent, vision, attachment, web-search, and retrieval capabilities for an AI-powered enterprise workspace assistant",
@@ -30,6 +41,17 @@ export const projects: Project[] = [
   },
   {
     id: "project-1",
+    architecture: [
+      "Rails monolith database",
+      "Initial SQL migration",
+      "Maxwell change-data capture",
+      "GCP Pub/Sub",
+      "Microservice databases",
+    ],
+    engineeringDecisions: [
+      "Stage the migration with an initial SQL copy followed by change-data capture, preserving synchronization while services move independently.",
+      "Integrate React progressively into Rails pages instead of requiring a single frontend cutover.",
+    ],
     name: "Vacancy & Applications Management Platform",
     description:
       "Led migration of Ruby on Rails monolith to microservices architecture for high-load recruitment platform",
@@ -56,6 +78,17 @@ export const projects: Project[] = [
   },
   {
     id: "project-2",
+    architecture: [
+      "CloudWatch & on-premise agents",
+      "First-tier Lambda processing",
+      "Redis aggregation",
+      "SNS / SQS buffer",
+      "Elasticsearch & Kibana",
+    ],
+    engineeringDecisions: [
+      "Separate aggregation from ingestion and buffer writes with SNS/SQS to protect Elasticsearch from burst traffic.",
+      "Use CloudWatch agents for legacy systems while processing data through a serverless AWS pipeline.",
+    ],
     name: "Application Performance Monitoring Platform",
     description:
       "Architected serverless APM solution processing millions of log entries per second for enterprise client",

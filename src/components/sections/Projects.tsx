@@ -54,6 +54,42 @@ export default function Projects() {
                   </h4>
                   <p className="text-gray-400">{project.solution}</p>
                 </div>
+                {project.architecture && (
+                  <figure>
+                    <figcaption className="text-lg font-semibold text-blue-400 mb-2">
+                      Architecture overview
+                    </figcaption>
+                    <ol
+                      className="flex flex-wrap gap-2"
+                      aria-label="Architecture stages"
+                    >
+                      {project.architecture.map((stage, index) => (
+                        <li
+                          key={stage}
+                          className="border border-gray-700 rounded-lg px-3 py-2 text-gray-300 text-sm"
+                        >
+                          <span aria-hidden="true">{index + 1}. </span>
+                          {stage}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="text-xs text-gray-400 mt-2">
+                      Simplified conceptual flow.
+                    </p>
+                  </figure>
+                )}
+                {project.engineeringDecisions && (
+                  <div>
+                    <h4 className="text-lg font-semibold text-blue-400 mb-2">
+                      Engineering decisions
+                    </h4>
+                    <ul className="list-disc pl-5 space-y-2 text-gray-400">
+                      {project.engineeringDecisions.map((decision) => (
+                        <li key={decision}>{decision}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {project.outcome && (
                   <div>
                     <h4 className="text-lg font-semibold text-emerald-400 mb-2">

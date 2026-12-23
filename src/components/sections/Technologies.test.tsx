@@ -6,18 +6,29 @@ import { technologies } from "@/content/technologies";
 import Technologies from "./Technologies";
 
 describe("Technologies", () => {
-  it("renders the technology cards from content", () => {
+  it("groups skills and places icons beside their labels", () => {
     render(<Technologies />);
 
     expect(
       screen.getByRole("heading", { name: /engineering, ai & tools/i }),
     ).toBeInTheDocument();
-    for (const technology of technologies) {
-      expect(screen.getByText(technology.name)).toBeInTheDocument();
-      expect(
-        screen.getByRole("img", { name: technology.name }),
-      ).toHaveAttribute("src", technology.icon);
-    }
+    expect(
+      screen.getByRole("heading", { name: "AI & LLM engineering" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("MCP")).toBeInTheDocument();
+    const codex = screen.getByText("OpenAI Codex").closest("li");
+    expect(codex?.querySelector("img")).toHaveAttribute(
+      "src",
+      "/icons/technologies/codex.svg",
+    );
+    expect(codex?.querySelector("img")).toHaveAttribute("alt", "");
+    const icons = [...document.querySelectorAll("#skills img")].map((img) =>
+      img.getAttribute("src"),
+    );
+    expect(icons).toHaveLength(technologies.length);
+    expect(icons).toEqual(
+      expect.arrayContaining(technologies.map((tech) => tech.icon)),
+    );
   });
 
   it.each(technologies)("has a valid local SVG icon for $name", ({ icon }) => {
