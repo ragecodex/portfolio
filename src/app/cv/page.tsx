@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
 import { experiences } from "@/content/experience";
@@ -27,20 +28,30 @@ export default function CV() {
     <main className={styles.cv}>
       <section className={styles.sheet}>
         <header>
-          <p className={styles.eyebrow}>
-            ENGINEERING · AI PRODUCTS · CLOUD PLATFORMS
-          </p>
-          <h1>{profile.name}</h1>
-          <p className={styles.role}>{profile.title}</p>
-          <p>
-            {profile.location} ·{" "}
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </p>
-          <p className={styles.links}>
-            <a href="https://ragibsmajic.com">ragibsmajic.com</a> ·{" "}
-            <a href={profile.social.linkedin}>LinkedIn</a> ·{" "}
-            <a href={profile.social.github}>GitHub</a>
-          </p>
+          <Image
+            src="/profile-photo.webp"
+            alt={profile.name}
+            width={120}
+            height={120}
+            className={styles.portrait}
+            priority
+          />
+          <div>
+            <p className={styles.eyebrow}>
+              ENGINEERING · AI PRODUCTS · CLOUD PLATFORMS
+            </p>
+            <h1>{profile.name}</h1>
+            <p className={styles.role}>{profile.title}</p>
+            <p>
+              {profile.location} ·{" "}
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+            <p className={styles.links}>
+              <a href="https://ragibsmajic.com">ragibsmajic.com</a> ·{" "}
+              <a href={profile.social.linkedin}>LinkedIn</a> ·{" "}
+              <a href={profile.social.github}>GitHub</a>
+            </p>
+          </div>
         </header>
         <h2>Profile</h2>
         <p className={styles.summary}>{profile.tagline}</p>
