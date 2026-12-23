@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom/vitest';
+import "@testing-library/jest-dom/vitest";
 
 // jsdom does not yet model native modal dialogs. Browser tests cover focus behavior.
 if (!HTMLDialogElement.prototype.showModal) {

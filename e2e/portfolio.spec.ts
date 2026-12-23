@@ -28,8 +28,12 @@ test("navigation reaches the matching section", async ({ page, isMobile }) => {
   }
 });
 
-test("contact dialog restores focus after close and Escape", async ({ page }) => {
-  const open = page.locator("#about").getByRole("button", { name: "Open contact modal" });
+test("contact dialog restores focus after close and Escape", async ({
+  page,
+}) => {
+  const open = page
+    .locator("#about")
+    .getByRole("button", { name: "Open contact modal" });
   const dialog = page.getByRole("dialog");
   const close = dialog.getByRole("button", { name: "Close modal" });
 
@@ -54,7 +58,9 @@ test("projects expand with pointer and keyboard", async ({ page }) => {
   const toggle = page.locator("#projects").getByRole("button").first();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toHaveAttribute("aria-controls", /.+/);
-  const details = page.locator(`#${await toggle.getAttribute("aria-controls")}`);
+  const details = page.locator(
+    `#${await toggle.getAttribute("aria-controls")}`,
+  );
   await expect(details).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
@@ -73,13 +79,22 @@ test("home page passes automated WCAG A and AA checks", async ({ page }) => {
   expect(violations).toEqual([]);
 });
 
-test("local images, icons and social previews exist in the export", async ({ page }) => {
-  const assets = await page.locator(
-    'img[src], link[rel~="icon"], link[rel="apple-touch-icon"], meta[property="og:image"], meta[name="twitter:image"]'
-  ).evaluateAll(elements => elements.map(element => {
-    const url = element.getAttribute("src") ?? element.getAttribute("href") ?? element.getAttribute("content");
-    return new URL(url!, location.href).pathname;
-  }));
+test("local images, icons and social previews exist in the export", async ({
+  page,
+}) => {
+  const assets = await page
+    .locator(
+      'img[src], link[rel~="icon"], link[rel="apple-touch-icon"], meta[property="og:image"], meta[name="twitter:image"]',
+    )
+    .evaluateAll((elements) =>
+      elements.map((element) => {
+        const url =
+          element.getAttribute("src") ??
+          element.getAttribute("href") ??
+          element.getAttribute("content");
+        return new URL(url!, location.href).pathname;
+      }),
+    );
   expect(assets).toContain("/apple-touch-icon.png");
   expect(assets).toContain("/og-image.png");
   for (const path of new Set(assets)) {
@@ -89,7 +104,9 @@ test("local images, icons and social previews exist in the export", async ({ pag
   }
 });
 
-test("missing paths return the custom 404 page with a way home", async ({ page }) => {
+test("missing paths return the custom 404 page with a way home", async ({
+  page,
+}) => {
   const response = await page.goto("/missing-page");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();

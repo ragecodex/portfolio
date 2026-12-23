@@ -28,18 +28,20 @@ export function getProfilePageSchema() {
             name: company,
             url: companyUrl,
           },
-        }))
+        })),
       ),
-      alumniOf: education.map(({ institution, institutionUrl, startDate, endDate }) => ({
-        "@type": "Role",
-        startDate,
-        endDate,
-        alumniOf: {
-          "@type": "EducationalOrganization",
-          name: institution,
-          url: institutionUrl,
-        },
-      })),
+      alumniOf: education.map(
+        ({ institution, institutionUrl, startDate, endDate }) => ({
+          "@type": "Role",
+          startDate,
+          endDate,
+          alumniOf: {
+            "@type": "EducationalOrganization",
+            name: institution,
+            url: institutionUrl,
+          },
+        }),
+      ),
       hasCredential: education.map(({ degree, fieldOfStudy }) => ({
         "@type": "EducationalOccupationalCredential",
         name: `${degree} in ${fieldOfStudy}`,

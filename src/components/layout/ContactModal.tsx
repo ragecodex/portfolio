@@ -21,7 +21,8 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     document.body.style.overflow = "hidden";
     return () => {
       dialog.close();
-      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
+      if (trigger instanceof HTMLElement)
+        trigger.focus({ preventScroll: true });
       document.body.style.overflow = overflow;
     };
   }, [isOpen]);
@@ -39,7 +40,8 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       onKeyDown={(event) => {
         // Keep Tab on the dialog controls, including at the browser chrome boundary.
         if (event.key !== "Tab") return;
-        const controls = event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+        const controls =
+          event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
         const first = controls[0];
         const last = controls[controls.length - 1];
         if (event.target === (event.shiftKey ? first : last)) {
@@ -86,12 +88,16 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
               </svg>
             </div>
-            <h2 id="modal-title" className="text-3xl font-bold text-gray-100 mb-4">
+            <h2
+              id="modal-title"
+              className="text-3xl font-bold text-gray-100 mb-4"
+            >
               Let&apos;s Connect!
             </h2>
             <p className="text-gray-400 text-lg mb-6">
-              I&apos;m always open to interesting conversations and collaboration opportunities.
-              Whether you have a project in mind or just want to chat about technology, feel free to reach out!
+              I&apos;m always open to interesting conversations and
+              collaboration opportunities. Whether you have a project in mind or
+              just want to chat about technology, feel free to reach out!
             </p>
           </div>
 

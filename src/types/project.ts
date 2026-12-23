@@ -11,4 +11,4 @@ export type Project = {
   image?: string;
   url?: string;
   githubUrl?: string;
-}
+};

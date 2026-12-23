@@ -9,7 +9,10 @@ export default function Experience() {
       </h2>
       <div className="max-w-4xl mx-auto space-y-12">
         {experiences.map((exp) => (
-          <div key={exp.id} className="relative pl-8 border-l-2 border-gray-800">
+          <div
+            key={exp.id}
+            className="relative pl-8 border-l-2 border-gray-800"
+          >
             <div className="absolute -left-2 top-0 w-4 h-4 bg-blue-400 rounded-full"></div>
             <div className="flex items-center gap-4 mb-2">
               {exp.logo && (
@@ -49,14 +52,14 @@ export default function Experience() {
                       {role.endDate === "present"
                         ? "Present"
                         : typeof role.endDate === "string"
-                        ? new Date(role.endDate).toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "short",
-                          })
-                        : role.endDate.toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "short",
-                          })}
+                          ? new Date(role.endDate).toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "short",
+                            })
+                          : role.endDate.toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "short",
+                            })}
                     </span>
                     {role.duration && (
                       <span className="text-gray-400">({role.duration})</span>

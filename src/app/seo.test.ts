@@ -31,10 +31,10 @@ it("links roles and credentials to the person and keeps ongoing roles open", asy
   const person = getProfilePageSchema().mainEntity;
   expect(person["@type"]).toBe("Person");
   expect(person.hasCredential).toHaveLength(education.length);
-  expect(person.alumniOf.map(role => role.alumniOf.name)).toEqual(
-    education.map(item => item.institution)
+  expect(person.alumniOf.map((role) => role.alumniOf.name)).toEqual(
+    education.map((item) => item.institution),
   );
-  const roles = experiences.flatMap(company => company.roles);
+  const roles = experiences.flatMap((company) => company.roles);
   expect(person.worksFor).toHaveLength(roles.length);
   person.worksFor.forEach((role, index) => {
     expect(role["@type"]).toBe("EmployeeRole");

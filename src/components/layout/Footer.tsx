@@ -9,7 +9,10 @@ export default function Footer() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   return (
-    <footer id="contact" className="bg-[#0a0a0a] border-t border-gray-700 mt-20">
+    <footer
+      id="contact"
+      className="bg-[#0a0a0a] border-t border-gray-700 mt-20"
+    >
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="flex flex-wrap justify-center items-center gap-4 mb-8">
           <a
@@ -44,7 +47,9 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-gray-700 text-center text-gray-400">
-          <p>© {currentYear} {profile.name}. All rights reserved.</p>
+          <p>
+            © {currentYear} {profile.name}. All rights reserved.
+          </p>
         </div>
       </div>
 

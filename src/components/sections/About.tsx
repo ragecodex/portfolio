@@ -9,7 +9,10 @@ export default function About() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   return (
-    <section id="about" className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 animate-fade-in pt-16 pb-12">
+    <section
+      id="about"
+      className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 animate-fade-in pt-16 pb-12"
+    >
       <div className="max-w-4xl text-center mb-8 lg:mb-10">
         <div className="mb-6 flex justify-center">
           <Image
@@ -21,7 +24,7 @@ export default function About() {
             priority
           />
         </div>
-        
+
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-100 mb-4">
           {profile.name}
         </h1>
@@ -74,7 +77,9 @@ export default function About() {
               <h3 className="text-lg sm:text-xl font-semibold text-gray-100 mb-2">
                 {value.title}
               </h3>
-              <p className="text-sm sm:text-base text-gray-400 leading-snug">{value.description}</p>
+              <p className="text-sm sm:text-base text-gray-400 leading-snug">
+                {value.description}
+              </p>
             </div>
           ))}
         </div>
@@ -82,7 +87,7 @@ export default function About() {
       <ContactModal
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
-      />    
-      </section>
+      />
+    </section>
   );
 }

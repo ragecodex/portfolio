@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @layer base {
   html {
@@ -16,7 +16,7 @@
     outline: 3px solid #93c5fd;
     outline-offset: 3px;
   }
-  
+
   body {
     background-color: #0a0a0a;
     color: #f5f5f5;
@@ -25,47 +25,52 @@
     background-position: center;
     background-repeat: no-repeat;
   }
-  
+
   /* Parallax effect only on larger screens where it performs well */
   @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
     body {
-      background-image: url('/bg-desk.webp');
+      background-image: url("/bg-desk.webp");
       background-attachment: fixed;
     }
   }
-  
+
   body::before {
-    content: '';
+    content: "";
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.7); /* Increased from 0.5 for better mobile contrast */
+    background: rgba(
+      0,
+      0,
+      0,
+      0.7
+    ); /* Increased from 0.5 for better mobile contrast */
     z-index: -1;
   }
-  
+
   /* Keep muted text readable even over the brightest part of the image. */
   @media (min-width: 768px) {
     body::before {
       background: rgba(0, 0, 0, 0.8);
     }
   }
-  
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
-  
+
   ::-webkit-scrollbar-track {
     background-color: #1a1a1a;
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background-color: #737373;
     border-radius: 9999px;
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
     background-color: #a3a3a3;
   }
@@ -81,31 +86,37 @@
     padding-top: 5rem;
     padding-bottom: 5rem;
   }
-  
+
   .card {
     background-color: #1a1a1a;
     border-radius: 0.75rem;
-    padding: 1.0rem;
+    padding: 1rem;
     border: 1px solid #2a2a2a;
     transition: border-color 0.2s;
   }
-  
+
   .card:hover {
     border-color: #737373;
   }
-  
+
   .animate-fade-in {
     animation: fade-in 0.5s ease-in;
   }
-  
+
   @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }

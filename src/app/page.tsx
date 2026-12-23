@@ -15,7 +15,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getProfilePageSchema()).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(getProfilePageSchema()).replace(
+            /</g,
+            "\\u003c",
+          ),
         }}
       />
       <Header />
