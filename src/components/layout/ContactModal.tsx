@@ -87,10 +87,10 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               </svg>
             </div>
             <h2 id="modal-title" className="text-3xl font-bold text-gray-100 mb-4">
-              Let's Connect!
+              Let&apos;s Connect!
             </h2>
             <p className="text-gray-400 text-lg mb-6">
-              I'm always open to interesting conversations and collaboration opportunities. 
+              I&apos;m always open to interesting conversations and collaboration opportunities.
               Whether you have a project in mind or just want to chat about technology, feel free to reach out!
             </p>
           </div>
