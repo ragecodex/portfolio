@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
+    "start": "npm run preview",
     "lint": "eslint . --max-warnings=0",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
@@ -18,7 +18,8 @@
     "report:duplication": "jscpd src --min-lines 8 --min-tokens 70 --reporters console",
     "report:function-size": "eslint src --rule 'max-lines-per-function: [warn, {max: 60, skipBlankLines: true, skipComments: true, IIFEs: true}]' --max-warnings 9999",
     "test:lighthouse": "lhci autorun --config=lighthouserc.json",
-    "postinstall": "node scripts/patch-lhci.ts"
+    "postinstall": "node scripts/patch-lhci.ts",
+    "preview": "node scripts/serve-export.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

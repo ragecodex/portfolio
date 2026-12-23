@@ -151,3 +151,9 @@ CI retains Lighthouse JSON/HTML reports, the Playwright HTML report, and failure
 Lighthouse CI 0.18.0 requires a compatibility patch for the security override to `open` 11. The TypeScript postinstall script applies the patch and fails if the upstream code changes unexpectedly. Reassess and remove the override and patch when Lighthouse CI supports a fixed version directly.
 
 The GitHub Actions run summary displays Lighthouse scores and Playwright pass/fail counts directly. Download the `browser-reports` artifact for the full interactive reports, failure screenshots, and traces.
+
+### Preview the production export
+
+Run `npm ci`, `npm run build`, then `npm run preview` (or `npm start`). Open `https://127.0.0.1:4173`. The local-only HTTPS server uses an ephemeral self-signed certificate, so browsers will display a certificate warning. It serves the built `out/` directory with the custom 404 response and does not run a Next.js application server. Stop it before starting Playwright, which uses the same preview command and port.
+
+Tailwind 4 discovers source files from its CSS-first setup in `src/app/globals.css`. The unused legacy Tailwind configuration has been removed. Knip validates direct dependency usage as part of CI; the obsolete lint dependencies were already removed in #51.
