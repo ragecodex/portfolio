@@ -149,3 +149,5 @@ Run `npm run build` followed by `npm run test:lighthouse` to audit the productio
 CI retains Lighthouse JSON/HTML reports, the Playwright HTML report, and failure screenshots/traces for seven days. Reports are uploaded even when a browser check fails. These local reports are not published to a third-party Lighthouse server. Existing coverage thresholds and the moderate-severity npm audit gate remain enforced.
 
 Lighthouse CI 0.18.0 requires a compatibility patch for the security override to `open` 11. The TypeScript postinstall script applies the patch and fails if the upstream code changes unexpectedly. Reassess and remove the override and patch when Lighthouse CI supports a fixed version directly.
+
+The GitHub Actions run summary displays Lighthouse scores and Playwright pass/fail counts directly. Download the `browser-reports` artifact for the full interactive reports, failure screenshots, and traces.
