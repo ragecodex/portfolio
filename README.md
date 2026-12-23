@@ -122,3 +122,5 @@ The Cloudflare Pages production branch must be `main`. For a Git-integrated Page
 ## License
 
 © 2026 Ragib Smajic. All rights reserved.
+
+The E2E HTTPS server requires Python 3 and OpenSSL, uses a temporary self-signed certificate, and listens only on loopback. Playwright accepts that certificate in its test configuration.
