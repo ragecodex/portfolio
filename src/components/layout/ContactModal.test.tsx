@@ -7,7 +7,9 @@ describe('ContactModal', () => {
     const onClose = vi.fn();
     const { rerender } = render(<ContactModal isOpen={true} onClose={onClose} />);
 
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: /let's connect/i });
+    expect(dialog).toHaveAttribute('open');
+    expect(document.body.style.overflow).toBe('hidden');
     expect(screen.getByText(/Let's Connect!/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /close modal/i }));
@@ -15,5 +17,18 @@ describe('ContactModal', () => {
 
     rerender(<ContactModal isOpen={false} onClose={onClose} />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('dismisses on native cancellation or a backdrop click, ignoring content clicks', () => {
+    const onClose = vi.fn();
+    render(<ContactModal isOpen onClose={onClose} />);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(screen.getByRole('heading'));
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent(dialog, new Event('cancel'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.click(dialog);
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

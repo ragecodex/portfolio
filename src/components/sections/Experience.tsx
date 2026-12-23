@@ -10,7 +10,7 @@ export default function Experience() {
       <div className="max-w-4xl mx-auto space-y-12">
         {experiences.map((exp) => (
           <div key={exp.id} className="relative pl-8 border-l-2 border-gray-800">
-            <div className="absolute -left-2 top-0 w-4 h-4 bg-[var(--color-accent-primary)] rounded-full"></div>
+            <div className="absolute -left-2 top-0 w-4 h-4 bg-blue-400 rounded-full"></div>
             <div className="flex items-center gap-4 mb-2">
               {exp.logo && (
                 <Image

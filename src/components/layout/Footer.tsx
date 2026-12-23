@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-[#0a0a0a] border-t border-gray-700 mt-20">
       <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="flex justify-center items-center gap-4 mb-8">
+        <div className="flex flex-wrap justify-center items-center gap-4 mb-8">
           <a
             href={profile.social.linkedin}
             target="_blank"
@@ -31,7 +31,11 @@ export default function Footer() {
             GitHub
           </a>
           <button
-            onClick={() => setIsContactModalOpen(true)}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.currentTarget.focus();
+              setIsContactModalOpen(true);
+            }}
             className="px-6 py-3 border border-gray-600 text-gray-100 rounded-lg hover:border-gray-500 transition-colors cursor-pointer"
             aria-label="Open contact modal"
           >
