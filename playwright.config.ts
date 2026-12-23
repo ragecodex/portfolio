@@ -4,8 +4,15 @@ const baseURL = "https://127.0.0.1:4173";
 
 export default defineConfig({
   testDir: "./e2e",
+  reporter: [["list"], ["html", { open: "never" }]],
   forbidOnly: !!process.env.CI,
-  use: { ignoreHTTPSErrors: true, baseURL, reducedMotion: "reduce" },
+  use: {
+    ignoreHTTPSErrors: true,
+    baseURL,
+    reducedMotion: "reduce",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+  },
   projects: [
     { name: "desktop", use: devices["Desktop Chrome"] },
     { name: "mobile", use: devices["Pixel 5"] },

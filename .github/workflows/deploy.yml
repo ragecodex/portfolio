@@ -29,7 +29,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "24"
+          node-version-file: "package.json"
           cache: "npm"
 
       - name: Install dependencies
@@ -70,6 +70,24 @@ jobs:
 
       - name: Test static export in Chromium
         run: npm run test:e2e
+
+      - name: Run Lighthouse budgets
+        run: npm run test:lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+      - name: Upload browser reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-reports
+          path: |
+            playwright-report
+            test-results
+            lighthouse-report
+            .lighthouseci
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload build artifacts
         id: upload
@@ -164,7 +182,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "24"
+          node-version-file: "package.json"
 
       - name: Verify Cloudflare Pages configuration
         shell: bash

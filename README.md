@@ -139,3 +139,11 @@ Run `npm run check:unused` to detect unused files, exports and dependencies, and
 For issue #52, compare the unique external JavaScript files referenced by `out/index.html` in production static builds before and after the refactor. The baseline referenced 10 files totaling 611,734 bytes raw or 191,993 bytes when each file was gzip-compressed. The refactor references 9 files totaling 601,281 bytes raw or 188,269 bytes gzip, a reduction of 10,453 raw bytes and 3,724 gzip bytes (1.94%). These totals include framework code and exclude inline scripts and React Server Component payloads. They measure build output, rather than observed network transfer.
 
 About, Footer, and project content render on the server. ContactControl shares the contact trigger and modal state, while ProjectCards retains only expansion state and receives server-rendered content. Native disclosure was considered, but the existing button-based interaction preserves the current accordion behavior and accessibility contracts.
+
+### CI runtime and dependency maintenance
+
+Node.js 26.15.1 is pinned in `package.json` under `volta.node`. Both CI setup-node steps read that file. Update this pin in a reviewed PR and run the existing quality, build, browser, and release workflow checks before merging. Dependabot checks npm dependencies and GitHub Actions weekly, grouping compatible development dependency updates and limiting open PRs.
+
+Run `npm run build` followed by `npm run test:lighthouse` to audit the production export. Set `CHROME_PATH` to your Chromium executable if it is not found automatically. The initial three mobile Lighthouse runs scored performance 77, 67, and 90, accessibility 100 in every run, and largest contentful paint 2.83–3.25 seconds. Measurements were collected on the Cloud runner while other checks were running. Initial blocking budgets use median performance of at least 65, accessibility 100, and largest contentful paint at most four seconds. Reassess these thresholds after observing GitHub runner results.
+
+CI retains Lighthouse JSON/HTML reports, the Playwright HTML report, and failure screenshots/traces for seven days. Reports are uploaded even when a browser check fails. These local reports are not published to a third-party Lighthouse server. Existing coverage thresholds and the moderate-severity npm audit gate remain enforced.
