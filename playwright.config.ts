@@ -22,7 +22,7 @@ export default defineConfig({
     { name: "mobile", use: devices["Pixel 5"] },
   ],
   webServer: {
-    command: "node e2e/serve.ts",
+    command: "npm run preview",
     url: baseURL,
     ignoreHTTPSErrors: true,
   },
