@@ -11,7 +11,7 @@ export default defineConfig({
     { name: "mobile", use: devices["Pixel 5"] },
   ],
   webServer: {
-    command: "python3 e2e/serve.py",
+    command: "node e2e/serve.ts",
     url: baseURL,
     ignoreHTTPSErrors: true,
   },
