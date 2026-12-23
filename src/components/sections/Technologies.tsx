@@ -2,50 +2,58 @@ import { cvSkills } from "@/content/cv";
 import { technologies } from "@/content/technologies";
 import Image from "next/image";
 
+const iconNames: Record<string, string> = {
+  ".NET": ".NET Core",
+  MSSQL: "MSSQL Server",
+  "AWS (primary)": "AWS",
+  "GCP (additional)": "Google Cloud",
+  "Azure (additional)": "Azure",
+  "OpenAI Codex": "Codex",
+};
+
+const iconsByName = new Map(technologies.map((tech) => [tech.name, tech]));
+
 export default function Technologies() {
   return (
     <section id="skills" className="section-container">
-      <h2 className="text-4xl font-bold text-gray-100 mb-12 text-center">
-        Engineering, AI & Tools
+      <h2 className="text-4xl font-bold text-gray-100 mb-7 text-center">
+        Engineering, AI &amp; Tools
       </h2>
-      <div className="max-w-4xl mx-auto">
-        <div className="grid gap-4 sm:grid-cols-2 mb-10">
-          {cvSkills.map((skill) => (
-            <article key={skill.name} className="card p-4">
-              <h3 className="text-lg font-semibold text-gray-100 mb-2">
-                {skill.name}
-              </h3>
-              <p className="text-sm leading-relaxed text-gray-300">
-                {skill.items}
-              </p>
-            </article>
-          ))}
-        </div>
-        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          {technologies.map((tech) => (
-            <div
-              key={tech.id}
-              className="flex flex-col items-center justify-center p-4 card motion-safe:hover:scale-110 transition-transform group"
-              title={tech.name}
-            >
-              <div className="w-12 h-12 relative mb-2">
-                <Image
-                  src={tech.icon}
-                  alt={tech.name}
-                  fill
-                  className={`object-contain filter transition-all ${
-                    tech.lightOnDark
-                      ? "invert brightness-200 group-hover:brightness-200"
-                      : "brightness-90 group-hover:brightness-110"
-                  }`}
-                />
-              </div>
-              <p className="text-xs text-gray-400 text-center group-hover:text-gray-200 transition-colors">
-                {tech.name}
-              </p>
+      <div className="max-w-5xl mx-auto divide-y divide-gray-800">
+        {cvSkills.map((group) => (
+          <div
+            key={group.name}
+            className="grid gap-2 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-4"
+          >
+            <h3 className="pt-1 text-sm font-semibold text-gray-100">
+              {group.name}
+            </h3>
+            <div>
+              <ul role="list" className="flex flex-wrap gap-1.5">
+                {group.items.map((name) => {
+                  const tech = iconsByName.get(iconNames[name] ?? name);
+                  return (
+                    <li
+                      key={name}
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-gray-800/65 px-2 py-1 text-xs leading-snug text-gray-300"
+                    >
+                      {tech && (
+                        <Image
+                          src={tech.icon}
+                          alt=""
+                          width={14}
+                          height={14}
+                          className={`shrink-0 object-contain ${tech.lightOnDark ? "invert brightness-200" : ""}`}
+                        />
+                      )}
+                      <span>{name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );

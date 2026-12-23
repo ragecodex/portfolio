@@ -63,7 +63,7 @@ export default function CV() {
           {cvSkills.map((skill) => (
             <div key={skill.name}>
               <dt>{skill.name}</dt>
-              <dd>{skill.items}</dd>
+              <dd>{skill.items.join(", ")}</dd>
             </div>
           ))}
         </dl>
