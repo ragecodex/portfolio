@@ -12,7 +12,7 @@ export default function Technologies() {
           {technologies.map((tech) => (
             <div
               key={tech.id}
-              className="flex flex-col items-center justify-center p-4 card hover:scale-110 transition-transform group"
+              className="flex flex-col items-center justify-center p-4 card motion-safe:hover:scale-110 transition-transform group"
               title={tech.name}
             >
               <div className="w-12 h-12 relative mb-2">

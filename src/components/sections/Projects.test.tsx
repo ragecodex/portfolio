@@ -10,8 +10,14 @@ describe('Projects', () => {
     expect(screen.getByRole('heading', { name: /featured engineering work/i })).toBeInTheDocument();
     expect(screen.getByText(projects[0].name)).toBeInTheDocument();
 
-    const firstToggle = screen.getAllByRole('button', { name: /expand/i })[0];
+    const firstToggle = screen.getByRole('button', { name: `Expand ${projects[0].name}` });
+    const details = document.getElementById(firstToggle.getAttribute('aria-controls')!);
+    expect(details).not.toBeVisible();
+    expect(firstToggle).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(firstToggle);
+    expect(firstToggle).toHaveAttribute('aria-expanded', 'true');
+    expect(details).toBeVisible();
+    expect(details).toContainElement(screen.getByText(projects[0].challenge));
 
     expect(screen.getByText('Challenge')).toBeInTheDocument();
     expect(screen.getByText('Solution')).toBeInTheDocument();

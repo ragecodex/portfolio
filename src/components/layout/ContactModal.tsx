@@ -1,7 +1,7 @@
 "use client";
 
 import { profile } from "@/content/profile";
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -9,39 +9,37 @@ interface ContactModalProps {
 }
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape);
-      document.body.style.overflow = "hidden";
-    }
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
 
+    dialog.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = "unset";
+      dialog.close();
+      document.body.style.overflow = overflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm animate-fade-in"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
       aria-labelledby="modal-title"
     >
-      <div
-        className="bg-[#1a1a1a] border border-gray-700 rounded-2xl p-8 max-w-md w-full shadow-2xl relative"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="bg-[#1a1a1a] border border-gray-700 rounded-2xl px-4 py-8 sm:px-8 relative">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-100 transition-colors"
+          className="absolute top-2 right-2 p-2.5 text-gray-400 hover:text-gray-100 transition-colors"
           aria-label="Close modal"
         >
           <svg
@@ -61,7 +59,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           <div className="mb-6">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-600/20 mb-4">
               <svg
-                className="w-8 h-8 text-blue-600"
+                className="w-8 h-8 text-blue-400"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -83,8 +81,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition-colors text-lg font-medium"
-            aria-label="Send email"
+            className="inline-flex items-center max-w-full gap-2 px-2 sm:px-6 py-3 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors text-sm sm:text-lg [overflow-wrap:anywhere] font-medium"
           >
             <svg
               className="w-5 h-5"
@@ -101,6 +98,6 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           </a>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
