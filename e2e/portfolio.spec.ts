@@ -1,0 +1,98 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("navigation reaches the matching section", async ({ page, isMobile }) => {
+  const menu = page.getByRole("button", { name: "Toggle menu" });
+  if (isMobile) {
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+  } else {
+    await expect(menu).toBeHidden();
+  }
+
+  const work = page.getByRole("link", { name: "Featured Work" });
+  await expect(work).toHaveAttribute("href", "#projects");
+  await work.click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator("#projects h2")).toBeInViewport();
+  if (isMobile) {
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(work).toBeHidden();
+  }
+});
+
+test("contact dialog restores focus after close and Escape", async ({ page }) => {
+  const open = page.locator("#about").getByRole("button", { name: "Open contact modal" });
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Close modal" });
+
+  await open.click();
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("link").last()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await close.click();
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+test("projects expand with pointer and keyboard", async ({ page }) => {
+  const toggle = page.locator("#projects").getByRole("button").first();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAttribute("aria-controls", /.+/);
+  const details = page.locator(`#${await toggle.getAttribute("aria-controls")}`);
+  await expect(details).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(details).toBeVisible();
+  await toggle.press("Space");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(details).toBeHidden();
+  await toggle.press("Enter");
+  await expect(details).toBeVisible();
+});
+
+test("home page passes automated WCAG A and AA checks", async ({ page }) => {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(violations).toEqual([]);
+});
+
+test("local images, icons and social previews exist in the export", async ({ page }) => {
+  const assets = await page.locator(
+    'img[src], link[rel~="icon"], link[rel="apple-touch-icon"], meta[property="og:image"], meta[name="twitter:image"]'
+  ).evaluateAll(elements => elements.map(element => {
+    const url = element.getAttribute("src") ?? element.getAttribute("href") ?? element.getAttribute("content");
+    return new URL(url!, location.href).pathname;
+  }));
+  expect(assets).toContain("/apple-touch-icon.png");
+  expect(assets).toContain("/og-image.png");
+  for (const path of new Set(assets)) {
+    const response = await page.request.get(path);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["content-type"], path).toMatch(/^image\//);
+  }
+});
+
+test("missing paths return the custom 404 page with a way home", async ({ page }) => {
+  const response = await page.goto("/missing-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await page.getByRole("link", { name: "Go Home" }).click();
+  await expect(page).toHaveURL("/");
+});

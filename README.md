@@ -90,6 +90,19 @@ npm run test
 npm run test:coverage
 ```
 
+### Browser tests
+
+Playwright serves the production export from `out/` on `127.0.0.1:4173`. It checks desktop and mobile navigation, keyboard interactions, the contact dialog, image assets, the custom 404 page, and automated WCAG checks with axe.
+
+```bash
+# After npm ci, install Chromium once (Linux may require --with-deps)
+npx playwright install --only-shell chromium
+npm run build
+npm run test:e2e
+```
+
+Rebuild after changing the site. To run just the mobile checks, use `npm run test:e2e -- --project=mobile`. CI runs both projects against the same files it uploads for deployment.
+
 ## Deployment
 
 GitHub Actions runs quality checks and builds the static export for every pull request and push to `main`. Production deployment to Cloudflare Pages is controlled by the version in `package.json`.
@@ -109,3 +122,5 @@ The Cloudflare Pages production branch must be `main`. For a Git-integrated Page
 ## License
 
 © 2026 Ragib Smajic. All rights reserved.
+
+The TypeScript E2E server uses Node.js and a temporary self-signed certificate, listens only on loopback, and serves preloaded export files. Playwright accepts that certificate in its test configuration.

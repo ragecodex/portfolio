@@ -2,6 +2,8 @@
 
 ## Project principles
 
+- Write all new application code, tests, and project tooling in TypeScript. Use the existing Node.js/npm toolchain. Do not introduce Python or another implementation language or runtime. Use other formats only where required for configuration, documentation, or static assets.
+
 - This is a professional portfolio for recruiters, clients, and engineering peers. Prioritize clear, factual content, a minimalist dark design, accessibility, and fast loading over technical novelty.
 - Keep the site static-first: Next.js App Router, React, strict TypeScript, and Tailwind CSS. Cloudflare Pages serves the `out/` static export; do not introduce server-only runtime features, a database, or a CMS without an explicit requirement.
 - Use Server Components by default. Limit client components to interactions that need browser APIs or state. Prefer simple, native browser behavior and existing dependencies.
