@@ -23,7 +23,7 @@ A modern, minimalist portfolio website built with Next.js 16, TypeScript, and Ta
 
 ### Prerequisites
 
-- Node.js 24+ 
+- Node.js 24+
 - npm
 
 ### Installation
@@ -68,6 +68,7 @@ AGENTS.md            # Project principles and development guidelines
 ## Content Management
 
 Content is managed through TypeScript files in `src/content/`:
+
 - `profile.ts` - Personal information and social links
 - `experience.ts` - Work experience and roles
 - `education.ts` - Educational background
@@ -124,3 +125,9 @@ The Cloudflare Pages production branch must be `main`. For a Git-integrated Page
 © 2026 Ragib Smajic. All rights reserved.
 
 The TypeScript E2E server uses Node.js and a temporary self-signed certificate, listens only on loopback, and serves preloaded export files. Playwright accepts that certificate in its test configuration.
+
+### Static analysis and formatting
+
+Run `npm run lint`, `npm run type-check`, and `npm run format:check` before submitting changes. Run `npm run format` to apply formatting. CI runs these checks on every pull request.
+
+The lint rules check promise handling and unsafe assignments using TypeScript's project service. They limit cyclomatic complexity to 15 and nesting depth to 4 in application code. Content and types cannot import app or component modules. Next.js checks server and client boundaries during the build. These limits are starting points and should be revisited when they obstruct clear code.
