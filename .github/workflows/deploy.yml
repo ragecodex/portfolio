@@ -44,6 +44,12 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Check unused code
+        run: npm run check:unused
+
+      - name: Check dependency cycles
+        run: npm run check:cycles
+
       - name: Run Tests
         run: npm run test:coverage
 

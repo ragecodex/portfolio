@@ -9,7 +9,7 @@ export type Profile = {
   avatar?: string;
 };
 
-export type SocialLinks = {
+type SocialLinks = {
   linkedin: string;
   github: string;
   twitter?: string;
@@ -19,7 +19,7 @@ export type SocialLinks = {
   [key: string]: string | undefined;
 };
 
-export type CoreValue = {
+type CoreValue = {
   id: string;
   title: string;
   description: string;
