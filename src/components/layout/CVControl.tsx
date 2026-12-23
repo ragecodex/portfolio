@@ -35,7 +35,7 @@ export default function CVControl() {
         <dialog
           ref={ref}
           aria-labelledby="cv-modal-title"
-          className="m-auto w-[calc(100%-2rem)] max-w-4xl rounded-2xl bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm animate-fade-in"
+          className="m-auto w-[calc(100%-2rem)] max-w-4xl max-h-[calc(100dvh-1rem)] overflow-hidden rounded-2xl bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm animate-fade-in"
           onCancel={(event) => {
             event.preventDefault();
             setIsOpen(false);
@@ -56,8 +56,8 @@ export default function CVControl() {
             }
           }}
         >
-          <div className="bg-[#1a1a1a] border border-gray-700 rounded-2xl p-4 sm:p-6">
-            <div className="flex items-center justify-between gap-4 mb-4">
+          <div className="bg-[#1a1a1a] border border-gray-700 rounded-2xl p-3 sm:p-6 h-[min(90dvh,850px)] flex flex-col overflow-hidden">
+            <div className="flex shrink-0 items-center justify-between gap-4 mb-2 sm:mb-4">
               <h2
                 id="cv-modal-title"
                 className="text-xl sm:text-2xl font-bold text-gray-100"
@@ -77,15 +77,15 @@ export default function CVControl() {
             <iframe
               title="CV PDF preview"
               src="/ragib-smajic-cv.pdf"
-              className="w-full h-[min(65vh,700px)] bg-white rounded"
+              className="w-full min-h-0 flex-1 bg-white rounded"
             />
-            <p className="text-gray-400 text-sm mt-3">
+            <p className="text-gray-400 text-xs sm:text-sm mt-2 shrink-0">
               If your browser cannot preview the PDF, use the download button.
             </p>
             <a
               href="/ragib-smajic-cv.pdf"
               download
-              className="inline-flex mt-4 px-6 py-3 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium"
+              className="inline-flex self-start shrink-0 mt-2 sm:mt-4 px-6 py-3 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium"
             >
               Download CV (PDF)
             </a>

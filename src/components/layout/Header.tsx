@@ -16,6 +16,22 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuButton = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    function dismiss(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !menu.current?.contains(target) &&
+        !menuButton.current?.contains(target)
+      )
+        setIsMobileMenuOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     let observer: IntersectionObserver;
@@ -91,6 +107,7 @@ export default function Header() {
           </svg>
         </button>
         <ul
+          ref={menu}
           id="section-links"
           className={`${isMobileMenuOpen ? "block" : "hidden"} mt-4 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-lg bg-black/95 p-4 md:mt-0 md:flex md:justify-center md:gap-2 lg:gap-4 md:overflow-visible md:bg-transparent md:p-0`}
         >

@@ -151,3 +151,41 @@ test("CV download is a generated PDF and the print page has two sheets", async (
     .analyze();
   expect(violations).toEqual([]);
 });
+
+test("mobile menu closes on an outside tap without blocking the page", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile);
+  const menu = page.getByRole("button", { name: "Toggle menu" });
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.click(8, 500);
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+});
+
+test("CV dialog fits a short mobile viewport without dialog scrolling", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.getByRole("button", { name: "View CV (PDF)" }).click();
+  const dialog = page.getByRole("dialog", { name: "Curriculum Vitae" });
+  const size = await dialog.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return {
+      top: rect.top,
+      bottom: rect.bottom,
+      scroll: element.scrollHeight,
+      client: element.clientHeight,
+      viewport: window.innerHeight,
+    };
+  });
+  expect(size.top).toBeGreaterThanOrEqual(0);
+  expect(size.bottom).toBeLessThanOrEqual(size.viewport);
+  expect(size.scroll).toBeLessThanOrEqual(size.client + 1);
+  await expect(
+    dialog.getByRole("link", { name: "Download CV (PDF)" }),
+  ).toBeInViewport();
+});
