@@ -17,7 +17,8 @@
     "check:cycles": "depcruise src --config .dependency-cruiser.json --output-type err",
     "report:duplication": "jscpd src --min-lines 8 --min-tokens 70 --reporters console",
     "report:function-size": "eslint src --rule 'max-lines-per-function: [warn, {max: 60, skipBlankLines: true, skipComments: true, IIFEs: true}]' --max-warnings 9999",
-    "test:lighthouse": "lhci autorun --config=lighthouserc.json"
+    "test:lighthouse": "lhci autorun --config=lighthouserc.json",
+    "postinstall": "node scripts/patch-lhci.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -50,5 +51,10 @@
   },
   "volta": {
     "node": "26.15.1"
+  },
+  "overrides": {
+    "@lhci/cli": {
+      "open": "^11.0.4"
+    }
   }
 }
