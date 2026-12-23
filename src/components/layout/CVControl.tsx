@@ -69,7 +69,7 @@ export default function CVControl() {
                 autoFocus
                 aria-label="Close CV preview"
                 onClick={() => setIsOpen(false)}
-                className="p-2.5 text-gray-400 hover:text-gray-100 transition-colors"
+                className="p-2.5 text-gray-400 hover:text-gray-100 transition-colors cursor-pointer"
               >
                 ✕
               </button>
