@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Header from './Header';
 
@@ -36,30 +36,36 @@ describe('Header', () => {
     vi.unstubAllGlobals();
   });
 
-  it('renders navigation items and toggles the mobile menu', () => {
-    const scrollIntoView = vi.fn();
-    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
-      configurable: true,
-      value: scrollIntoView,
-    });
+  it('links to each section, indicates the active one and closes on selection', () => {
+    render(<><Header /><section id="about" /></>);
+    expect(screen.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
+      '#about', '#projects', '#experience', '#skills', '#education', '#languages',
+    ]);
+    const toggle = screen.getByRole('button', { name: /toggle menu/i });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
-    document.body.innerHTML = '<section id="about"></section>';
-    const aboutSection = document.getElementById('about');
-
-    render(<Header />);
-
-    expect(screen.getByRole('button', { name: /toggle menu/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /toggle menu/i }));
-    expect(screen.getAllByText(/featured work/i).length).toBeGreaterThan(0);
-
+    const profile = screen.getByRole('link', { name: 'Profile' });
+    expect(document.getElementById(toggle.getAttribute('aria-controls')!)).toContainElement(profile);
+    const about = document.getElementById('about')!;
     const observer = observerInstances[0];
-    observer.trigger([{ isIntersecting: true, target: aboutSection as Element }]);
+    expect(observer.observe).toHaveBeenCalledWith(about);
+    act(() => observer.trigger([{ isIntersecting: true, target: about }]));
+    expect(profile).toHaveAttribute('aria-current', 'location');
 
-    const activeProfileButton = screen.getAllByRole('button', { name: /profile/i })[0];
-    expect(activeProfileButton.className).toContain('text-white');
+    fireEvent.click(profile);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
 
-    fireEvent.click(screen.getAllByRole('button', { name: /profile/i })[1]);
-    expect(scrollIntoView).toHaveBeenCalled();
+  it('returns focus to the menu button on Escape', () => {
+    render(<Header />);
+    const toggle = screen.getByRole('button', { name: /toggle menu/i });
+    fireEvent.click(toggle);
+    const link = screen.getByRole('link', { name: 'Profile' });
+    link.focus();
+    fireEvent.keyDown(link, { key: 'Escape' });
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
 });

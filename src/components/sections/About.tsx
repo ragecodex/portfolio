@@ -36,7 +36,7 @@ export default function About() {
             href={profile.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 bg-blue-600 text-white text-sm sm:text-base rounded-lg hover:bg-blue-500 transition-colors"
+            className="px-5 py-3 bg-blue-700 text-white text-sm sm:text-base rounded-lg hover:bg-blue-800 transition-colors"
             aria-label="LinkedIn Profile"
           >
             LinkedIn
@@ -45,14 +45,18 @@ export default function About() {
             href={profile.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors"
+            className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors"
             aria-label="GitHub Profile"
           >
             GitHub
           </a>
           <button
-            onClick={() => setIsContactModalOpen(true)}
-            className="px-5 py-2.5 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors cursor-pointer"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.currentTarget.focus();
+              setIsContactModalOpen(true);
+            }}
+            className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors cursor-pointer"
             aria-label="Open contact modal"
           >
             Contact
@@ -65,7 +69,7 @@ export default function About() {
           {profile.coreValues.map((value) => (
             <div
               key={value.id}
-              className="card hover:scale-105 transition-transform"
+              className="card motion-safe:hover:scale-105 transition-transform"
             >
               <h3 className="text-lg sm:text-xl font-semibold text-gray-100 mb-2">
                 {value.title}
