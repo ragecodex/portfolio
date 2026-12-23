@@ -1,13 +1,8 @@
-"use client";
-
 import { profile } from "@/content/profile";
 import Image from "next/image";
-import ContactModal from "@/components/layout/ContactModal";
-import { useState } from "react";
+import ContactControl from "@/components/layout/ContactControl";
 
 export default function About() {
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-
   return (
     <section
       id="about"
@@ -53,17 +48,7 @@ export default function About() {
           >
             GitHub
           </a>
-          <button
-            aria-haspopup="dialog"
-            onClick={(event) => {
-              event.currentTarget.focus();
-              setIsContactModalOpen(true);
-            }}
-            className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors cursor-pointer"
-            aria-label="Open contact modal"
-          >
-            Contact
-          </button>
+          <ContactControl className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors cursor-pointer" />
         </div>
       </div>
 
@@ -84,10 +69,6 @@ export default function About() {
           ))}
         </div>
       </div>
-      <ContactModal
-        isOpen={isContactModalOpen}
-        onClose={() => setIsContactModalOpen(false)}
-      />
     </section>
   );
 }

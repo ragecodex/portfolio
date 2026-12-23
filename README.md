@@ -133,3 +133,9 @@ Run `npm run lint`, `npm run type-check`, and `npm run format:check` before subm
 The lint rules check promise handling and unsafe assignments using TypeScript's project service. They limit cyclomatic complexity to 15 and nesting depth to 4 in application code. Content and types cannot import app or component modules. Next.js checks server and client boundaries during the build. These limits are starting points and should be revisited when they obstruct clear code.
 
 Run `npm run check:unused` to detect unused files, exports and dependencies, and `npm run check:cycles` to check source imports for cycles. CI runs both checks. Use `npm run report:duplication` and `npm run report:function-size` for non-blocking review reports. The initial duplication scan found no matches at eight lines and 70 tokens. The 60-line function report flagged eight functions, including JSX and tests, so its results need review in context.
+
+### Client JavaScript measurement
+
+For issue #52, compare the unique external JavaScript files referenced by `out/index.html` in production static builds before and after the refactor. The baseline referenced 10 files totaling 611,734 bytes raw or 191,993 bytes when each file was gzip-compressed. The refactor references 9 files totaling 601,281 bytes raw or 188,269 bytes gzip, a reduction of 10,453 raw bytes and 3,724 gzip bytes (1.94%). These totals include framework code and exclude inline scripts and React Server Component payloads. They measure build output, rather than observed network transfer.
+
+About, Footer, and project content render on the server. ContactControl shares the contact trigger and modal state, while ProjectCards retains only expansion state and receives server-rendered content. Native disclosure was considered, but the existing button-based interaction preserves the current accordion behavior and accessibility contracts.
