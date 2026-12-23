@@ -1,0 +1,192 @@
+.cv {
+  background: #e7ecee;
+  color: #182c35;
+  font-family: Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  padding: 24px;
+}
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  background: white;
+  margin: 0 auto 24px;
+  padding: 15mm 17mm 16mm;
+  position: relative;
+}
+.cv header {
+  border-top: 5px solid #087b82;
+  padding-top: 16px;
+  border-bottom: 1px solid #cfdddf;
+  padding-bottom: 14px;
+}
+.cv h1 {
+  font-size: 34pt;
+  line-height: 1.1;
+  letter-spacing: -1.4px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.cv h2 {
+  font-size: 10pt;
+  color: #006c73;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  border-bottom: 1px solid #cfdddf;
+  padding-bottom: 5px;
+  margin: 18px 0 10px;
+}
+.cv h3 {
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+.cv p {
+  margin: 4px 0;
+}
+.cv a {
+  color: #006c73;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.eyebrow {
+  font-size: 8pt;
+  letter-spacing: 1.4px;
+  color: #006c73;
+  font-weight: 700;
+}
+.role {
+  font-size: 17pt;
+  color: #087b82;
+  font-weight: 600;
+  margin-bottom: 12px !important;
+}
+.links {
+  font-size: 9pt;
+}
+.summary {
+  font-size: 11pt;
+}
+.skills {
+  color: #38525b;
+  line-height: 1.65;
+}
+.job {
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+.jobHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.jobHeading span {
+  white-space: nowrap;
+  font-size: 8.5pt;
+  color: #526770;
+}
+.company {
+  color: #526770;
+  font-size: 9pt;
+}
+.cv ul {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  list-style: disc;
+}
+.cv li {
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+.cv footer {
+  position: absolute;
+  bottom: 9mm;
+  left: 17mm;
+  right: 17mm;
+  border-top: 1px solid #cfdddf;
+  padding-top: 7px;
+  color: #526770;
+  font-size: 8pt;
+  display: flex;
+  justify-content: space-between;
+}
+.continuation {
+  border-top: 5px solid #087b82;
+  padding: 13px 0 7px;
+  display: flex;
+  justify-content: space-between;
+  color: #526770;
+}
+.project {
+  border-left: 3px solid #087b82;
+  padding-left: 12px;
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+.stack {
+  color: #006c73;
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+.education {
+  margin-bottom: 12px;
+}
+.portfolio {
+  margin-top: 18px !important;
+  color: #526770;
+  font-size: 9pt;
+}
+@media print {
+  .cv {
+    padding: 0;
+    background: white;
+  }
+  .sheet {
+    margin: 0;
+    height: 297mm;
+    min-height: 0;
+    break-after: page;
+    overflow: visible;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+}
+@media screen and (max-width: 850px) {
+  .cv {
+    padding: 8px;
+    overflow-x: auto;
+  }
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media screen and (max-width: 850px) {
+  .sheet {
+    width: 100%;
+    min-height: 0;
+    padding: 24px;
+  }
+  .jobHeading,
+  .continuation {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cv footer {
+    position: static;
+    margin-top: 28px;
+  }
+}
+
+:global(body):has(.cv) {
+  background: white;
+  background-image: none;
+}
+:global(body):has(.cv)::before {
+  display: none;
+}

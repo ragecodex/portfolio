@@ -113,3 +113,30 @@ test("missing paths return the custom 404 page with a way home", async ({
   await page.getByRole("link", { name: "Go Home" }).click();
   await expect(page).toHaveURL("/");
 });
+
+test("CV download is a generated PDF and the print page has two sheets", async ({
+  page,
+}) => {
+  const link = page.getByRole("link", { name: "Download CV (PDF)" });
+  await expect(link).toHaveAttribute("href", "/ragib-smajic-cv.pdf");
+  const response = await page.request.get("/ragib-smajic-cv.pdf");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toBe("application/pdf");
+  const pdf = await response.body();
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  expect(pdf.length).toBeLessThan(3_000_000);
+  await page.goto("/cv.html");
+  await expect(page.locator("main > section")).toHaveCount(2);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Ragib Smajic",
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(violations).toEqual([]);
+});

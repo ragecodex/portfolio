@@ -157,3 +157,11 @@ The GitHub Actions run summary displays Lighthouse scores and Playwright pass/fa
 Run `npm ci`, `npm run build`, then `npm run preview` (or `npm start`). Open `https://127.0.0.1:4173`. The local-only HTTPS server uses an ephemeral self-signed certificate, so browsers will display a certificate warning. It serves the built `out/` directory with the custom 404 response and does not run a Next.js application server. Stop it before starting Playwright, which uses the same preview command and port.
 
 Tailwind 4 discovers source files from its CSS-first setup in `src/app/globals.css`. The unused legacy Tailwind configuration has been removed. Knip validates direct dependency usage as part of CI; the obsolete lint dependencies were already removed in #51.
+
+### Generated CV and project case studies
+
+The CV uses the existing profile, experience, projects, technologies, education and language data in `src/content/`. `src/content/cv.ts` selects the technology summary. The two-page A4 template lives at `/cv.html` in the static export. It uses selectable text, tagged PDF output, linked contact details, and a restrained teal accent. Review the generated CV before merging changes to career content.
+
+Install Chromium once with `npx playwright install --with-deps --only-shell chromium`. `npm run build` exports Next.js and then runs the TypeScript Playwright generator to write `out/ragib-smajic-cv.pdf`. CI installs Chromium before every build and regenerates the PDF from that build's content. No generated PDF is committed. Use `npm run generate:cv` to regenerate it after a completed export. Keep port 4173 free for the local export server. Generation fails when the two-page content overflows.
+
+The homepage links directly to the PDF. Expanded project cards include conceptual architecture flows and engineering decisions derived from the existing case studies, without adding new delivery metrics or client details. The CV selects three responsibilities per role to keep the first page concise; the website retains the full experience detail.

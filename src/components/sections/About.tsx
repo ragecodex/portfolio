@@ -48,6 +48,13 @@ export default function About() {
           >
             GitHub
           </a>
+          <a
+            href="/ragib-smajic-cv.pdf"
+            download
+            className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors"
+          >
+            Download CV (PDF)
+          </a>
           <ContactControl className="px-5 py-3 border border-gray-600 text-gray-100 text-sm sm:text-base rounded-lg hover:border-gray-500 transition-colors cursor-pointer" />
         </div>
       </div>
