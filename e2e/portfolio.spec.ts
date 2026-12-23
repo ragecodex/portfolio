@@ -114,7 +114,7 @@ test("missing paths return the custom 404 page with a way home", async ({
   await expect(page).toHaveURL("/");
 });
 
-test("CV download is a generated PDF and the print page has two sheets", async ({
+test("CV download is a generated PDF and the print page has three sheets", async ({
   page,
 }) => {
   const trigger = page.getByRole("button", { name: "View CV (PDF)" });
@@ -137,7 +137,7 @@ test("CV download is a generated PDF and the print page has two sheets", async (
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
   await page.goto("/cv.html");
-  await expect(page.locator("main > section")).toHaveCount(2);
+  await expect(page.locator("main > section")).toHaveCount(3);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Ragib Smajic",
   );

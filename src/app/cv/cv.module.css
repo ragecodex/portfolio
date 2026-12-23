@@ -231,3 +231,33 @@
     letter-spacing: 0.6px;
   }
 }
+.summary {
+  font-size: 9.5pt;
+  line-height: 1.45;
+  margin-bottom: 7px !important;
+}
+.skills {
+  font-size: 9pt;
+  line-height: 1.35;
+}
+.skills > div {
+  display: grid;
+  grid-template-columns: 39mm 1fr;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #e7eeee;
+  break-inside: avoid;
+}
+.skills dt {
+  font-weight: 700;
+  color: #006c73;
+}
+.skills dd {
+  margin: 0;
+}
+@media screen and (max-width: 600px) {
+  .skills > div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+}

@@ -5,8 +5,7 @@ import { experiences } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { education } from "@/content/education";
 import { languages } from "@/content/languages";
-import { technologies } from "@/content/technologies";
-import { cvTechnologyIds } from "@/content/cv";
+import { cvProfile, cvSkills } from "@/content/cv";
 import styles from "./cv.module.css";
 
 export const metadata: Metadata = {
@@ -54,14 +53,29 @@ export default function CV() {
           </div>
         </header>
         <h2>Profile</h2>
-        <p className={styles.summary}>{profile.tagline}</p>
-        <h2>Core technologies</h2>
-        <p className={styles.skills}>
-          {technologies
-            .filter((item) => cvTechnologyIds.includes(item.id))
-            .map((item) => item.name)
-            .join(" · ")}
-        </p>
+        {cvProfile.map((paragraph) => (
+          <p className={styles.summary} key={paragraph}>
+            {paragraph}
+          </p>
+        ))}
+        <h2>Core skills</h2>
+        <dl className={styles.skills}>
+          {cvSkills.map((skill) => (
+            <div key={skill.name}>
+              <dt>{skill.name}</dt>
+              <dd>{skill.items}</dd>
+            </div>
+          ))}
+        </dl>
+        <footer>
+          {profile.name} · Profile & skills <span>01 / 03</span>
+        </footer>
+      </section>
+      <section className={styles.sheet}>
+        <div className={styles.continuation}>
+          <strong>{profile.name}</strong>
+          <span>{profile.title}</span>
+        </div>
         <h2>Experience</h2>
         {experiences.map((company) => (
           <div key={company.id}>
@@ -77,7 +91,7 @@ export default function CV() {
                   {company.company} · {company.location}
                 </p>
                 <ul>
-                  {role.responsibilities.slice(0, 3).map((item) => (
+                  {role.responsibilities.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
@@ -86,7 +100,7 @@ export default function CV() {
           </div>
         ))}
         <footer>
-          {profile.name} · Experience <span>01 / 02</span>
+          {profile.name} · Experience <span>02 / 03</span>
         </footer>
       </section>
       <section className={styles.sheet}>
@@ -133,7 +147,7 @@ export default function CV() {
           <a href="https://ragibsmajic.com/#projects">ragibsmajic.com</a>
         </p>
         <footer>
-          {profile.name} · Selected work & education <span>02 / 02</span>
+          {profile.name} · Selected work & education <span>03 / 03</span>
         </footer>
       </section>
     </main>

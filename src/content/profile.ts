@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "Ragib Smajic",
   title: "Senior Software Engineer",
   tagline:
-    "Building AI-powered products and scalable platforms with 8+ years of engineering experience and a spec-driven, AI-accelerated workflow.",
+    "Senior backend engineer building distributed systems and AI agents with Node.js, Python, FastAPI, Kubernetes and AWS. Over 8 years of experience delivering maintainable software with a spec-driven, AI-assisted workflow.",
   location: "Sarajevo, Bosnia and Herzegovina",
   email: "ragib@ragibsmajic.com",
   social: {

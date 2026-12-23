@@ -30,7 +30,8 @@ try {
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => document.fonts.ready);
   const sheets = page.locator("main > section");
-  if ((await sheets.count()) !== 2) throw new Error("Expected a two-page CV.");
+  if ((await sheets.count()) !== 3)
+    throw new Error("Expected a three-page CV.");
   const overflowing = await sheets.evaluateAll((elements) =>
     elements.some((element) => element.scrollHeight > element.clientHeight + 1),
   );

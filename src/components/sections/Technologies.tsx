@@ -1,3 +1,4 @@
+import { cvSkills } from "@/content/cv";
 import { technologies } from "@/content/technologies";
 import Image from "next/image";
 
@@ -8,6 +9,18 @@ export default function Technologies() {
         Engineering, AI & Tools
       </h2>
       <div className="max-w-4xl mx-auto">
+        <div className="grid gap-4 sm:grid-cols-2 mb-10">
+          {cvSkills.map((skill) => (
+            <article key={skill.name} className="card p-4">
+              <h3 className="text-lg font-semibold text-gray-100 mb-2">
+                {skill.name}
+              </h3>
+              <p className="text-sm leading-relaxed text-gray-300">
+                {skill.items}
+              </p>
+            </article>
+          ))}
+        </div>
         <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
           {technologies.map((tech) => (
             <div
