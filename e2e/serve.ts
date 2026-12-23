@@ -41,9 +41,17 @@ const server = createServer({ key: certificate.private, cert: certificate.cert }
   let path: string;
   try { path = new URL(req.url ?? "/", "https://localhost").pathname; }
   catch { res.writeHead(400).end(); return; }
-  const asset = assets.get(path === "/" ? "/index.html" : path);
-  const response = asset ?? missing;
-  res.writeHead(asset ? 200 : 404, {
+  // Response bodies come only from trusted preloaded export files.
+  let response = missing;
+  let status = 404;
+  for (const [key, value] of assets) {
+    if (key === path || (path === "/" && key === "/index.html")) {
+      response = value;
+      status = 200;
+      break;
+    }
+  }
+  res.writeHead(status, {
     "Content-Type": response.type,
     "Content-Length": response.body.length,
     "X-Content-Type-Options": "nosniff",
