@@ -15,11 +15,13 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    const trigger = document.activeElement;
     dialog.showModal();
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       dialog.close();
+      if (trigger instanceof HTMLElement) trigger.focus({ preventScroll: true });
       document.body.style.overflow = overflow;
     };
   }, [isOpen]);
@@ -30,7 +32,21 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     <dialog
       ref={dialogRef}
       className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm animate-fade-in"
-      onCancel={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        // Keep Tab on the dialog controls, including at the browser chrome boundary.
+        if (event.key !== "Tab") return;
+        const controls = event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.target === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

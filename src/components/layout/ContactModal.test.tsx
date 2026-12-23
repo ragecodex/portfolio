@@ -12,7 +12,14 @@ describe('ContactModal', () => {
     expect(document.body.style.overflow).toBe('hidden');
     expect(screen.getByText(/Let's Connect!/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /close modal/i }));
+    const close = screen.getByRole('button', { name: /close modal/i });
+    const email = screen.getByRole('link');
+    close.focus();
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(email).toHaveFocus();
+    fireEvent.keyDown(email, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.click(close);
     expect(onClose).toHaveBeenCalledTimes(1);
 
     rerender(<ContactModal isOpen={false} onClose={onClose} />);
