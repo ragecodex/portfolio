@@ -35,6 +35,10 @@ test("contact dialog restores focus after close and Escape", async ({ page }) =>
 
   await open.click();
   await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("link").last()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
   await close.click();
   await expect(dialog).toBeHidden();
   await expect(open).toBeFocused();
