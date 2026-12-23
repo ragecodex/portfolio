@@ -131,3 +131,5 @@ The TypeScript E2E server uses Node.js and a temporary self-signed certificate, 
 Run `npm run lint`, `npm run type-check`, and `npm run format:check` before submitting changes. Run `npm run format` to apply formatting. CI runs these checks on every pull request.
 
 The lint rules check promise handling and unsafe assignments using TypeScript's project service. They limit cyclomatic complexity to 15 and nesting depth to 4 in application code. Content and types cannot import app or component modules. Next.js checks server and client boundaries during the build. These limits are starting points and should be revisited when they obstruct clear code.
+
+Run `npm run check:unused` to detect unused files, exports and dependencies, and `npm run check:cycles` to check source imports for cycles. CI runs both checks. Use `npm run report:duplication` and `npm run report:function-size` for non-blocking review reports. The initial duplication scan found no matches at eight lines and 70 tokens. The 60-line function report flagged eight functions, including JSX and tests, so its results need review in context.

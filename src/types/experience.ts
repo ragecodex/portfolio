@@ -8,7 +8,7 @@ export type Experience = {
   logo?: string;
 };
 
-export type Role = {
+type Role = {
   id: string;
   title: string;
   startDate: Date | string;
@@ -17,9 +17,4 @@ export type Role = {
   responsibilities: string[];
   technologies?: string[];
   highlights?: string[];
-};
-
-export type DateRange = {
-  start: Date;
-  end: Date | "present";
 };
