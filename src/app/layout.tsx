@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import {
-  getPersonSchema,
-  getProfilePageSchema,
-  getWorkExperienceSchema,
-  getEducationalOccupationalCredentialSchema,
-} from "./seo";
+import { isPreview, siteUrl } from "./site";
 
 const geist = localFont({
   src: "./fonts/Geist-Variable.woff2",
@@ -15,11 +10,7 @@ const geist = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      process.env.CF_PAGES_URL ||
-      "http://localhost:3000"
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Ragib Smajic - AI-Enabled Software Engineer",
     template: "%s | Ragib Smajic",
@@ -45,14 +36,14 @@ export const metadata: Metadata = {
   creator: "Ragib Smajic",
   publisher: "Ragib Smajic",
   alternates: {
-    canonical: "https://ragibsmajic.com",
+    canonical: siteUrl,
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !isPreview,
+    follow: !isPreview,
     googleBot: {
-      index: true,
-      follow: true,
+      index: !isPreview,
+      follow: !isPreview,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -66,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ragibsmajic.com",
+    url: siteUrl,
     siteName: "Ragib Smajic Portfolio",
     title: "Ragib Smajic - AI-Enabled Software Engineer",
     description:
@@ -96,30 +87,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={geist.className}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonSchema()) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(getProfilePageSchema()) }}
-        />
-        {getWorkExperienceSchema().map((schema, i) => (
-          <script
-            key={`work-${i}`}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          />
-        ))}
-        {getEducationalOccupationalCredentialSchema().map((schema, i) => (
-          <script
-            key={`edu-${i}`}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          />
-        ))}
-      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

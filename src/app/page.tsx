@@ -7,9 +7,17 @@ import Projects from "@/components/sections/Projects";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 
+import { getProfilePageSchema } from "./seo";
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getProfilePageSchema()).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header />
       <main className="min-h-screen">
         <About />
